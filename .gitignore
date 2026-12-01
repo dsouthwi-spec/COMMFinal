@@ -1,0 +1,10 @@
+# Working files that stay on this computer and are not published to the site
+MASTER-PROMPT*.md
+index-v*.html
+styles-v*.css
+script-v*.js
+
+# System files
+Thumbs.db
+desktop.ini
+.DS_Store
