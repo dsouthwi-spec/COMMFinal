@@ -57,6 +57,11 @@ a:hover { color: var(--sun-deep); }
   font-family: var(--mono); font-size: .85rem; text-decoration: none;
 }
 .skip:focus { top: 1rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.book-scene { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -67,6 +72,7 @@ a:hover { color: var(--sun-deep); }
   min-height: min(100svh, 1000px);
   padding-block: clamp(1rem, 3vw, 2rem) clamp(3rem, 8vw, 6rem);
 }
+.hero { position: relative; }
 .hero-art { margin: 0; justify-self: center; }
 .hero-art img { width: min(100%, calc(98svh * .773)); }
 .hero-text { padding-bottom: clamp(1rem, 5svh, 4rem); }
@@ -90,6 +96,14 @@ h1 { font-weight: 800; line-height: .9; }
   line-height: .82;
   color: var(--sun);
 }
+/* Masks for the title's rise-in. The padding gives ascenders and descenders room;
+   the negative margin cancels it, so the layout is the same with or without motion. */
+.h1-lead, .h1-name, .mask {
+  overflow: hidden;
+  padding-block: .14em;
+  margin-block: -.14em;
+}
+.mask, .h1-lead > span, .h1-name > span, .mask > .rise { display: block; }
 .lede {
   margin-top: clamp(1.25rem, 3vw, 2rem);
   max-width: 25em;
@@ -211,16 +225,10 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .shot.finale figcaption { font-size: .85rem; }
 
-/* The one motion moment: photos (and the essay's illustrations) rise into place as you reach them.
-   Only when JS has run and motion is welcome; otherwise they're simply there. */
-@media (prefers-reduced-motion: no-preference) {
-  .js .shot.reveal {
-    opacity: 0;
-    transform: translateY(2.5rem);
-    transition: opacity 1.1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1);
-  }
-  .js .shot.reveal.in { opacity: 1; transform: none; }
-}
+/* Each photo sits in a frame (.ph) so the picture can drift inside it while the frame
+   moves with the page. All scroll motion lives in the "Motion" block at the end. */
+.ph { overflow: hidden; background: var(--black-2); }
+.ph img { background: none; }
 
 /* ---------- Before / after ---------- */
 .edit {
@@ -298,6 +306,26 @@ main > section + section { border-top: 1px solid var(--line); }
   overflow: clip;
   padding: clamp(1rem, 3vw, 2.5rem) var(--gutter);
 }
+/* The scene gives the book its 3D depth. The body is what rotates 90 degrees when the
+   book opens; the book inside it slides and turns its pages. */
+.book-scene {
+  position: relative;
+  perspective: 2400px;
+  perspective-origin: 50% 35%;
+}
+.book-body {
+  transform-origin: 50% 50%;
+  transition: transform 1.15s cubic-bezier(.65, 0, .2, 1);
+}
+.book-shadow {
+  position: absolute; left: 50%; top: 50%;
+  width: 46%; height: 62%;
+  transform: translate(-50%, -42%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, .75), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
 .book {
   position: relative;
   width: min(100%, 980px);
@@ -345,7 +373,15 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .page.front .pg-num { right: 7%; }
 .page.back .pg-num { left: 7%; }
-.page.cover { padding: 0; background: var(--black); display: block; }
+.page.cover { padding: 0; background: var(--black); display: block; transition: box-shadow 1s ease; }
+/* A soft shadow that sweeps across a page while it turns, like light on a curling sheet. */
+.page::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, rgba(40, 28, 12, .5), rgba(40, 28, 12, 0) 65%);
+}
+.page.back::after { background: linear-gradient(270deg, rgba(40, 28, 12, .5), rgba(40, 28, 12, 0) 65%); }
+.leaf.turning .page::after { animation: turn-shade .9s ease both; }
+@keyframes turn-shade { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: 0; } }
 .page.cover img { width: 100%; height: 100%; object-fit: cover; }
 .endpage { align-content: center; text-align: center; grid-template-rows: auto auto; gap: 8%; }
 .endpage p { font-size: clamp(.85rem, 7cqi, 1.9rem); line-height: 1.3; font-style: italic; }
@@ -370,6 +406,7 @@ button {
   border-radius: 2px;
   padding: .85rem 1.3rem;
   min-height: 44px;
+  white-space: nowrap;
   cursor: pointer;
 }
 button:hover:not(:disabled) { color: var(--sun); border-color: var(--sun); }
@@ -447,8 +484,198 @@ button:disabled { opacity: .35; cursor: default; }
   .stage { padding-inline: .5rem; }
 }
 
-/* ---------- Reduced motion: no page-flip animation, no reveal, no smooth scroll ---------- */
+/* ---------- Progress bar ---------- */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  height: 3rem;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left));
+  background: rgba(11, 10, 9, .95);
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-101%);
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1);
+}
+.bar.show { transform: none; }
+html:not(.js) .bar { display: none; }
+.bar-title {
+  font-family: var(--display); font-weight: 700; font-stretch: 75%;
+  font-size: 1.05rem; letter-spacing: .005em;
+  color: var(--white); text-decoration: none;
+}
+.bar-title:hover { color: var(--sun); }
+.bar-where {
+  display: flex; gap: 1.1rem;
+  font-family: var(--mono); font-size: .74rem; color: var(--grey);
+  white-space: nowrap;
+}
+.bar-where span { display: inline-block; }
+.bar-count { color: var(--sun); font-variant-numeric: tabular-nums; }
+.bar-progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--sun);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+}
+@media (max-width: 520px) { .bar-title { display: none; } .bar { justify-content: flex-end; } }
+
+/* Scroll cue at the foot of the opening screen */
+.scroll-cue { display: none; }
+
+/* =====================================================================
+   Motion
+   Everything below only runs when the visitor's device allows motion
+   (the "motion" class is set in the <head>). script.js writes --p, each
+   element's progress through the screen: 0 as it enters at the bottom,
+   1 as it leaves at the top. Before script.js runs, --p is missing, the
+   rules below fall back to their defaults and everything is simply visible.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 1. Opening sequence: the cupola lights up like the tower at dusk, then the title rises. */
+  @keyframes light-up {
+    0%   { opacity: 0; filter: brightness(.12) saturate(.2); transform: scale(1.06); }
+    35%  { opacity: 1; }
+    100% { opacity: 1; filter: none; transform: none; }
+  }
+  @keyframes rise    { from { transform: translateY(108%); } to { transform: none; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+  @keyframes cue     { 0% { transform: scaleY(0); transform-origin: top; } 45% { transform: scaleY(1); transform-origin: top; }
+                       55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  .motion .hero-art img { animation: light-up 3s cubic-bezier(.3, .6, .2, 1) .1s both; }
+  .motion .h1-lead > span { animation: rise 1.2s cubic-bezier(.2, .8, .2, 1) .9s both; }
+  .motion .h1-name > span { animation: rise 1.3s cubic-bezier(.2, .8, .2, 1) 1.05s both; }
+  .motion .lede { animation: fade-up 1s ease 1.6s both; }
+  .motion .stats li { animation: fade-up .8s ease both; }
+  .motion .stats li:nth-child(1) { animation-delay: 1.85s; }
+  .motion .stats li:nth-child(2) { animation-delay: 1.95s; }
+  .motion .stats li:nth-child(3) { animation-delay: 2.05s; }
+
+  .motion .scroll-cue {
+    display: flex; flex-direction: column; align-items: center; gap: .6rem;
+    position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%);
+    font-family: var(--mono); font-size: .7rem; color: var(--grey);
+    animation: fade-up 1s ease 2.6s both;
+  }
+  .motion .scroll-cue::after {
+    content: ""; width: 1px; height: 2.75rem; background: var(--sun);
+    animation: cue 2.4s cubic-bezier(.6, 0, .3, 1) 3s infinite both;
+  }
+
+  /* As you scroll away from the opening, the cupola sinks back and the title lifts off. */
+  .motion .hero { --h: var(--p); }
+  .motion .hero-art {
+    transform: translateY(calc(var(--h) * 12vh)) scale(calc(1 - var(--h) * .07));
+    opacity: calc(1 - var(--h) * .85);
+  }
+  .motion .hero-text {
+    transform: translateY(calc(var(--h) * -6vh));
+    opacity: calc(1 - var(--h) * 1.3);
+  }
+  .motion .hero .scroll-cue { opacity: calc(1 - var(--h) * 6); }
+
+  /* 2. Headings rise out of a mask the first time you reach them. */
+  .motion [data-reveal] .rise {
+    transform: translateY(108%);
+    transition: transform 1.1s cubic-bezier(.2, .8, .2, 1);
+  }
+  .motion [data-reveal] .ch-num,
+  .motion .book-head[data-reveal] p,
+  .motion .edit-text[data-reveal] > :not(h2) {
+    opacity: 0; transform: translateY(.75rem);
+    transition: opacity .9s ease .35s, transform .9s cubic-bezier(.2, .8, .2, 1) .35s;
+  }
+  .motion [data-reveal].in .rise,
+  .motion [data-reveal].in .ch-num,
+  .motion .book-head[data-reveal].in p,
+  .motion .edit-text[data-reveal].in > :not(h2) { opacity: 1; transform: none; }
+
+  /* Lists that arrive one item after another: tools, contact sheets, numbers. */
+  .motion .tools[data-reveal] li,
+  .motion .cull[data-reveal] .sheets li,
+  .motion .cull[data-reveal] .kept,
+  .motion .numbers[data-reveal] > div {
+    opacity: 0; transform: translateY(1.25rem);
+    transition: opacity .8s ease calc(var(--i, 0) * 90ms),
+                transform .8s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * 90ms);
+  }
+  .motion .tools[data-reveal].in li,
+  .motion .cull[data-reveal].in .sheets li,
+  .motion .cull[data-reveal].in .kept,
+  .motion .numbers[data-reveal].in > div { opacity: 1; transform: none; }
+  .motion .cull .sheets img { transition: transform .5s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+  .motion .cull .sheets a:hover img { transform: scale(1.04); opacity: 1; }
+
+  /* 3. Photos fade in as they arrive and fade out as they leave, tied to the scroll.
+        --in runs 0 to 1 while a photo enters; --out runs 0 to 1 while it leaves.
+        The picture also drifts slowly inside its frame, so the page has depth. */
+  .motion .shot[data-scroll] {
+    --in:  clamp(0, var(--p) / .3, 1);
+    --out: clamp(0, (var(--p) - .74) / .26, 1);
+    opacity: calc(var(--in) - var(--out) * .85);
+    transform:
+      translateY(calc((1 - var(--in)) * 4.5rem + (.5 - var(--p)) * var(--drift, 0) * 6rem))
+      scale(calc(.93 + var(--in) * .07 - var(--out) * .04));
+    will-change: opacity, transform;
+  }
+  .motion .shot[data-scroll] .ph img {
+    transform: translateY(calc((var(--p) - .5) * -7%)) scale(1.08);
+    will-change: transform;
+  }
+  .motion .shot[data-scroll] figcaption {
+    opacity: clamp(0, (var(--p) - .12) / .2, 1);
+  }
+  @media (min-width: 761px) {
+    .motion .pair .shot:nth-child(even) { --drift: 1; }
+  }
+  /* The finale: Sheldon at dusk brightens as it rises, as if its lights are coming on. */
+  .motion .finale[data-scroll] .ph img {
+    --lit: clamp(0, (var(--p) - .06) / .4, 1);
+    filter: brightness(calc(.25 + var(--lit) * .75)) saturate(calc(.35 + var(--lit) * .65));
+  }
+  .motion .finale[data-scroll] { --out: 0; }
+
+  /* 4. Interludes and the pull quote light up word by word as you read down the page. */
+  .motion [data-words] {
+    --r: clamp(0, (var(--p) - .22) / .3, 1);
+  }
+  .motion [data-words] .w {
+    opacity: clamp(.14, calc(var(--r) * (var(--n) + 2) - var(--i)), 1);
+    transition: opacity .2s linear;
+  }
+
+  /* 5. The photo book: lying on its side while closed. Opening turns it 90 degrees
+        to face you, and the cover swings open after it lands. */
+  .motion .book-scene.is-closed .book-body {
+    transform: rotateX(48deg) rotateZ(-90deg) scale(.74);
+  }
+  .motion .book-scene.is-closed .book-shadow { opacity: 1; }
+  .motion .book-scene.is-closed .page.cover {
+    /* Page block under the cover, so the closed book has thickness. */
+    box-shadow:
+      2px 2px 0 #2a2520, 4px 4px 0 #ebe3d1, 5px 5px 0 #cfc2a8,
+      7px 7px 0 #ebe3d1, 8px 8px 0 #bcae94, 10px 10px 0 #2a2520;
+  }
+  @media (max-width: 760px) {
+    /* Phones: the open book is wide and short, so the closed one can be larger. */
+    .motion .book-scene.is-closed .book-body { transform: rotateX(40deg) rotateZ(-90deg) scale(1.05); }
+    .motion .scroll-cue { display: none; }
+  }
+  @media (hover: hover) {
+    .motion .book-scene.is-closed .book-body { cursor: pointer; }
+    .motion .book-scene.is-closed .book-body:hover {
+      transform: rotateX(42deg) rotateZ(-84deg) scale(.77);
+      transition-duration: .7s;
+    }
+    /* Pages lift a little under the pointer, to show they can be turned. */
+    .motion .book-scene:not(.is-closed) .leaf.is-next:hover { transform: rotateY(-13deg); }
+    .motion .book-scene:not(.is-closed) .leaf.is-prev:hover { transform: rotateY(-167deg); }
+  }
+}
+
+/* ---------- Reduced motion: no animation, no page-turn movement, no smooth scroll ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .leaf, .book { transition: none; }
+  .leaf, .book, .book-body, .bar { transition: none; }
+  .leaf.turning .page::after { animation: none; }
 }

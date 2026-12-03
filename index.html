@@ -18,46 +18,61 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  /* "js" turns on the interactive parts. "motion" turns on the animation, unless the visitor
+     has asked their device for reduced motion. If script.js never runs, motion is switched
+     back off after 3 seconds so nothing stays hidden. */
+  (function (d) {
+    d.classList.add('js');
+    if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      d.classList.add('motion');
+      setTimeout(function () { if (!window.sheldonReady) d.classList.remove('motion'); }, 3000);
+    }
+  })(document.documentElement);
+</script>
 <script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#the-drawing">Skip to the essay</a>
 
-<header class="hero wrap" id="top">
+<!-- Slim bar that slides in once you scroll past the opening: where you are, and how far along. -->
+<div class="bar" id="bar" aria-hidden="true">
+  <a class="bar-title" href="#top" tabindex="-1">All the ways I see Sheldon</a>
+  <p class="bar-where"><span id="bar-sec"></span><span class="bar-count" id="bar-count"></span></p>
+  <span class="bar-progress" id="bar-progress"></span>
+</div>
+
+<header class="hero wrap" id="top" data-scroll="exit">
   <figure class="hero-art">
     <img src="sheldon.svg" width="612" height="792" alt="Illustration of the Sheldon Hall cupola: a weathervane and a gold ball above a ribbed verdigris dome, a clock stage and an arched belfry, lit sunset yellow on one side against a black background, with the words Sheldon Hall beneath.">
   </figure>
   <div class="hero-text">
-    <h1><span class="h1-lead">All the ways I see</span> <span class="h1-name">Sheldon</span></h1>
+    <h1><span class="h1-lead"><span>All the ways I see</span></span> <span class="h1-name"><span>Sheldon</span></span></h1>
     <p class="lede">In my first semester I could not draw this building. Now I can't stop seeing it.</p>
     <ul class="stats">
       <li><b>428</b> frames shot</li>
       <li><b>14</b> kept</li>
-      <li><b>3</b> illustrations</li>
+      <li><b>2</b> illustrations</li>
     </ul>
   </div>
+  <p class="scroll-cue" aria-hidden="true"><span>Scroll</span></p>
 </header>
 
 <main>
 
 <!-- ============ Chapter one: the essay ============ -->
-<section class="chapter wrap" id="the-drawing" aria-labelledby="h-drawing">
-  <header class="ch-head">
+<section class="chapter wrap" id="the-drawing" aria-labelledby="h-drawing" data-label="The drawing">
+  <header class="ch-head" data-reveal>
     <p class="ch-num">Chapter one</p>
-    <h2 id="h-drawing">The drawing that never made the vote</h2>
+    <h2 id="h-drawing"><span class="mask"><span class="rise">The drawing that never made the vote</span></span></h2>
   </header>
   <div class="prose">
     <p class="first">My first semester at SUNY Oswego, in TEL 101, Professor Morris had us draw Sheldon Hall. Not once. Several versions of it. Before class, everyone's drawings went out on a table, and the class voted on them.</p>
     <p>Mine never made it to the vote. Before anyone came in, Professor Morris picked my drawing up off the table and set it aside. He wasn't being harsh. He was saving me from the moment when a room full of people looks at the worst drawing on the table and knows it's yours. Drawing was not a skill I had yet.</p>
-    <figure class="shot art">
-      <img src="img/art/drafting.jpg" width="1224" height="1584" loading="lazy" decoding="async" alt="Illustration of a drafting table from above: an unfinished pencil drawing of Sheldon Hall taped to a green board, with a T-square, a clear triangle, a pink eraser and a crumpled old drawing in the corner.">
-      <figcaption><span>The table, the drawing I couldn't finish, and the one that never made the vote.</span><span class="frame">Then</span></figcaption>
-    </figure>
-    <blockquote class="pull"><p>Every time I see Sheldon Hall, I think back to that table.</p></blockquote>
+    <blockquote class="pull" data-scroll data-words><p>Every time I see Sheldon Hall, I think back to that table.</p></blockquote>
     <p>Two things come to mind. First, things could always be worse. Second, if you had told me then what I would be doing now, I doubt I would have believed you. That semester was the start of a journey that changed my life, even though at the time all I knew was that I couldn't draw a building.</p>
-    <figure class="shot art">
-      <img src="img/art/cad.jpg" width="1224" height="1584" loading="lazy" decoding="async" alt="Illustration of Sheldon Hall's front as an AutoCAD-style wireframe: thin cream and green lines with gold dimension lines on a dark grid.">
+    <figure class="shot art" data-scroll>
+      <div class="ph"><img src="img/art/cad.jpg" width="1224" height="1584" loading="lazy" decoding="async" alt="Illustration of Sheldon Hall's front as an AutoCAD-style wireframe: thin cream and green lines with gold dimension lines on a dark grid."></div>
       <figcaption><span>The same building, drawn line by line.</span><span class="frame">Now</span></figcaption>
     </figure>
     <p>Here is the thing about Sheldon: you can't get away from it. Its tower is the university's logo. It's on the banners, the vans, the trucks, the trailer, the signs on the doors. So I went looking for every version of it I could find.</p>
@@ -65,48 +80,48 @@
 </section>
 
 <!-- ============ Chapter two: the photo walk ============ -->
-<section class="chapter wrap" id="the-walk" aria-labelledby="h-walk">
-  <header class="ch-head">
+<section class="chapter wrap" id="the-walk" aria-labelledby="h-walk" data-label="Everywhere I looked">
+  <header class="ch-head" data-reveal>
     <p class="ch-num">Chapter two</p>
-    <h2 id="h-walk">Everywhere I looked</h2>
+    <h2 id="h-walk"><span class="mask"><span class="rise">Everywhere I looked</span></span></h2>
   </header>
 
   <div class="walk">
     <div class="pair">
-      <figure class="shot" style="--r:1"><img src="img/4699.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="The real Sheldon Hall clock tower and weathervane, backlit by a pale afternoon sky, with a street lamp in the foreground."><figcaption><span>The tower itself, afternoon</span><span class="frame">WZ3A4699</span></figcaption></figure>
-      <figure class="shot" style="--r:2"><img src="img/4708.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="Two green Oswego banners with the gold tower logo, hanging from a light pole against a blue sky."><figcaption><span>Light-pole banners</span><span class="frame">WZ3A4708</span></figcaption></figure>
-      <figure class="shot" style="--r:3"><img src="img/4721.jpg" width="1118" height="1400" loading="lazy" decoding="async" alt="The white Oswego tower logo on the side door of a dark green campus van."><figcaption><span>Fleet van, side door</span><span class="frame">WZ3A4721</span></figcaption></figure>
-      <figure class="shot" style="--r:4"><img src="img/4749.jpg" width="1119" height="1400" loading="lazy" decoding="async" alt="A black university pickup truck parked by a loading dock, with the Oswego tower logo on its door."><figcaption><span>Facilities pickup</span><span class="frame">WZ3A4749</span></figcaption></figure>
+      <figure class="shot" style="--r:1" data-scroll data-n="1"><div class="ph"><img src="img/4699.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="The real Sheldon Hall clock tower and weathervane, backlit by a pale afternoon sky, with a street lamp in the foreground."></div><figcaption><span>The tower itself, afternoon</span><span class="frame">WZ3A4699</span></figcaption></figure>
+      <figure class="shot" style="--r:2" data-scroll data-n="2"><div class="ph"><img src="img/4708.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="Two green Oswego banners with the gold tower logo, hanging from a light pole against a blue sky."></div><figcaption><span>Light-pole banners</span><span class="frame">WZ3A4708</span></figcaption></figure>
+      <figure class="shot" style="--r:3" data-scroll data-n="3"><div class="ph"><img src="img/4721.jpg" width="1118" height="1400" loading="lazy" decoding="async" alt="The white Oswego tower logo on the side door of a dark green campus van."></div><figcaption><span>Fleet van, side door</span><span class="frame">WZ3A4721</span></figcaption></figure>
+      <figure class="shot" style="--r:4" data-scroll data-n="4"><div class="ph"><img src="img/4749.jpg" width="1119" height="1400" loading="lazy" decoding="async" alt="A black university pickup truck parked by a loading dock, with the Oswego tower logo on its door."></div><figcaption><span>Facilities pickup</span><span class="frame">WZ3A4749</span></figcaption></figure>
     </div>
 
-    <p class="interlude">The logo is small enough to miss. Once you notice it, you see it on everything that moves.</p>
+    <p class="interlude" data-scroll data-words>The logo is small enough to miss. Once you notice it, you see it on everything that moves.</p>
 
     <div class="pair">
-      <figure class="shot" style="--r:1"><img src="img/4757.jpg" width="1119" height="1400" loading="lazy" decoding="async" alt="A green Oswego van with the tower logo, at the front of a row of parked campus vans."><figcaption><span>The van lot</span><span class="frame">WZ3A4757</span></figcaption></figure>
-      <figure class="shot" style="--r:2"><img src="img/4771.jpg" width="1121" height="1400" loading="lazy" decoding="async" alt="A small green Oswego Furniture Shop sign with the tower logo, mounted on a red brick wall."><figcaption><span>Furniture Shop sign</span><span class="frame">WZ3A4771</span></figcaption></figure>
-      <figure class="shot" style="--r:3"><img src="img/4776.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="The tower logo and the words College Publications printed on the glass of a door set in a brick wall."><figcaption><span>College Publications door</span><span class="frame">WZ3A4776</span></figcaption></figure>
-      <figure class="shot" style="--r:4"><img src="img/4787.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="A green Oswego tobacco-free campus sign with the tower logo, standing on a grassy hill under a grey sky."><figcaption><span>Tobacco-free sign</span><span class="frame">WZ3A4787</span></figcaption></figure>
-      <figure class="shot" style="--r:5"><img src="img/4791.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="A green and gold Waterbury Hall banner with the tower logo, hanging under a glowing street lamp among bare trees."><figcaption><span>Waterbury Hall banner</span><span class="frame">WZ3A4791</span></figcaption></figure>
-      <figure class="shot" style="--r:6"><img src="img/4801.jpg" width="1121" height="1400" loading="lazy" decoding="async" alt="The white Oswego tower logo on the side of a black and silver equipment trailer."><figcaption><span>Equipment trailer</span><span class="frame">WZ3A4801</span></figcaption></figure>
+      <figure class="shot" style="--r:1" data-scroll data-n="5"><div class="ph"><img src="img/4757.jpg" width="1119" height="1400" loading="lazy" decoding="async" alt="A green Oswego van with the tower logo, at the front of a row of parked campus vans."></div><figcaption><span>The van lot</span><span class="frame">WZ3A4757</span></figcaption></figure>
+      <figure class="shot" style="--r:2" data-scroll data-n="6"><div class="ph"><img src="img/4771.jpg" width="1121" height="1400" loading="lazy" decoding="async" alt="A small green Oswego Furniture Shop sign with the tower logo, mounted on a red brick wall."></div><figcaption><span>Furniture Shop sign</span><span class="frame">WZ3A4771</span></figcaption></figure>
+      <figure class="shot" style="--r:3" data-scroll data-n="7"><div class="ph"><img src="img/4776.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="The tower logo and the words College Publications printed on the glass of a door set in a brick wall."></div><figcaption><span>College Publications door</span><span class="frame">WZ3A4776</span></figcaption></figure>
+      <figure class="shot" style="--r:4" data-scroll data-n="8"><div class="ph"><img src="img/4787.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="A green Oswego tobacco-free campus sign with the tower logo, standing on a grassy hill under a grey sky."></div><figcaption><span>Tobacco-free sign</span><span class="frame">WZ3A4787</span></figcaption></figure>
+      <figure class="shot" style="--r:5" data-scroll data-n="9"><div class="ph"><img src="img/4791.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="A green and gold Waterbury Hall banner with the tower logo, hanging under a glowing street lamp among bare trees."></div><figcaption><span>Waterbury Hall banner</span><span class="frame">WZ3A4791</span></figcaption></figure>
+      <figure class="shot" style="--r:6" data-scroll data-n="10"><div class="ph"><img src="img/4801.jpg" width="1121" height="1400" loading="lazy" decoding="async" alt="The white Oswego tower logo on the side of a black and silver equipment trailer."></div><figcaption><span>Equipment trailer</span><span class="frame">WZ3A4801</span></figcaption></figure>
     </div>
 
-    <p class="interlude">It follows you all the way out to the woods.</p>
+    <p class="interlude" data-scroll data-words>It follows you all the way out to the woods.</p>
 
-    <figure class="shot wide"><img src="img/4806.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A metal gate closing a narrow road into bare November woods, with small green Rice Creek and Field Station signs fixed to it."><figcaption><span>Rice Creek gate</span><span class="frame">WZ3A4806</span></figcaption></figure>
+    <figure class="shot wide" data-scroll data-n="11"><div class="ph"><img src="img/4806.jpg" width="1400" height="933" loading="lazy" decoding="async" alt="A metal gate closing a narrow road into bare November woods, with small green Rice Creek and Field Station signs fixed to it."></div><figcaption><span>Rice Creek gate</span><span class="frame">WZ3A4806</span></figcaption></figure>
 
     <div class="pair">
-      <figure class="shot" style="--r:1"><img src="img/4795.jpg" width="1119" height="1400" loading="lazy" decoding="async" alt="Close-up of a frosted teal campus sign with a large black Sheldon tower logo above the word Oswego."><figcaption><span>The logo, up close</span><span class="frame">WZ3A4795</span></figcaption></figure>
-      <figure class="shot" style="--r:2"><img src="img/4784.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="A tall teal campus sign with the tower logo on a lawn, and the real Sheldon Hall tower rising behind it in the distance."><figcaption><span>The logo and the building</span><span class="frame">WZ3A4784</span></figcaption></figure>
+      <figure class="shot" style="--r:1" data-scroll data-n="12"><div class="ph"><img src="img/4795.jpg" width="1119" height="1400" loading="lazy" decoding="async" alt="Close-up of a frosted teal campus sign with a large black Sheldon tower logo above the word Oswego."></div><figcaption><span>The logo, up close</span><span class="frame">WZ3A4795</span></figcaption></figure>
+      <figure class="shot" style="--r:2" data-scroll data-n="13"><div class="ph"><img src="img/4784.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="A tall teal campus sign with the tower logo on a lawn, and the real Sheldon Hall tower rising behind it in the distance."></div><figcaption><span>The logo and the building</span><span class="frame">WZ3A4784</span></figcaption></figure>
     </div>
 
-    <p class="interlude">And then the real thing, lit up at night.</p>
+    <p class="interlude" data-scroll data-words>My beacon of light.</p>
 
-    <figure class="shot finale"><img src="img/4820.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="Sheldon Hall at dusk: the clock tower glows yellow-green against a cloudy violet sky above the lamplit columned entrance and the bronze statue out front."><figcaption><span>Sheldon Hall, dusk</span><span class="frame">WZ3A4820</span></figcaption></figure>
+    <figure class="shot finale" data-scroll data-n="14"><div class="ph"><img src="img/4820.jpg" width="1120" height="1400" loading="lazy" decoding="async" alt="Sheldon Hall at dusk: the clock tower glows yellow-green against a cloudy violet sky above the lamplit columned entrance and the bronze statue out front."></div><figcaption><span>Sheldon Hall, dusk</span><span class="frame">WZ3A4820</span></figcaption></figure>
   </div>
 </section>
 
 <!-- ============ Before / after ============ -->
-<section class="edit wrap" id="the-edit" aria-labelledby="h-edit">
+<section class="edit wrap" id="the-edit" aria-labelledby="h-edit" data-label="Raw and edited">
   <div class="compare" id="compare">
     <img src="img/4795-raw.jpg" width="1119" height="1400" loading="lazy" decoding="async" alt="The unedited raw frame of the logo sign: flat, dim and grey.">
     <img class="after" src="img/4795.jpg" width="1119" height="1400" loading="lazy" decoding="async" alt="The finished edit of the same sign: brighter, with cleaner teal glass and deeper blacks.">
@@ -115,8 +130,8 @@
     <div class="handle" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
     <input type="range" id="compare-range" min="0" max="100" value="50" step="1" aria-label="Slide to compare the raw and edited photo" aria-valuetext="Half raw, half edited">
   </div>
-  <div class="edit-text">
-    <h2 id="h-edit">What the camera saw, and what I saw</h2>
+  <div class="edit-text" data-reveal>
+    <h2 id="h-edit"><span class="mask"><span class="rise">What the camera saw, and what I saw</span></span></h2>
     <p>Every photo was shot raw on a Canon and developed in LightCraft. All fourteen share one look: brighter and cleaner, with a little more clarity, Oswego green and teal pushed forward, and a soft vignette that walks your eye to the logo.</p>
     <p class="hint">Drag the line, or focus the photo and use your arrow keys.</p>
     <dl class="settings">
@@ -133,67 +148,74 @@
 </section>
 
 <!-- ============ Photo book ============ -->
-<section class="book-sec" id="the-book" aria-labelledby="h-book">
-  <div class="wrap book-head">
-    <h2 id="h-book">Flip through it</h2>
-    <p>The same walk as a book. Click a page to turn it, or use the buttons and your arrow keys.</p>
+<section class="book-sec" id="the-book" aria-labelledby="h-book" data-label="The photo book">
+  <div class="wrap book-head" data-reveal>
+    <h2 id="h-book"><span class="mask"><span class="rise">Flip through it</span></span></h2>
+    <p>The same walk as a book. Open it, then click a page, swipe, or use the buttons and your arrow keys.</p>
   </div>
 
   <div class="stage">
-    <div class="book at-cover" id="book" role="group" aria-label="Photo book">
-      <!-- Each leaf has a front (right-hand page) and a back (left-hand page once turned). -->
-      <div class="leaf">
-        <div class="page front cover"><img src="sheldon.svg" width="612" height="792" alt="Book cover: the Sheldon Hall cupola illustration."></div>
-        <div class="page back"><div class="pg-photo"><img src="img/4699.jpg" loading="lazy" decoding="async" alt="The Sheldon Hall tower, backlit in the afternoon."></div><p class="pg-cap">The tower itself, afternoon</p><span class="pg-num">1</span></div>
-      </div>
-      <div class="leaf">
-        <div class="page front"><div class="pg-photo"><img src="img/4708.jpg" loading="lazy" decoding="async" alt="Green Oswego banners on a light pole."></div><p class="pg-cap">Light-pole banners</p><span class="pg-num">2</span></div>
-        <div class="page back"><div class="pg-photo"><img src="img/4721.jpg" loading="lazy" decoding="async" alt="The tower logo on a green van door."></div><p class="pg-cap">Fleet van, side door</p><span class="pg-num">3</span></div>
-      </div>
-      <div class="leaf">
-        <div class="page front"><div class="pg-photo"><img src="img/4749.jpg" loading="lazy" decoding="async" alt="The logo on a black facilities pickup."></div><p class="pg-cap">Facilities pickup</p><span class="pg-num">4</span></div>
-        <div class="page back"><div class="pg-photo"><img src="img/4757.jpg" loading="lazy" decoding="async" alt="A green Oswego van in the van lot."></div><p class="pg-cap">The van lot</p><span class="pg-num">5</span></div>
-      </div>
-      <div class="leaf">
-        <div class="page front"><div class="pg-photo"><img src="img/4771.jpg" loading="lazy" decoding="async" alt="The Furniture Shop sign on brick."></div><p class="pg-cap">Furniture Shop sign</p><span class="pg-num">6</span></div>
-        <div class="page back"><div class="pg-photo"><img src="img/4776.jpg" loading="lazy" decoding="async" alt="The logo on the College Publications door."></div><p class="pg-cap">College Publications door</p><span class="pg-num">7</span></div>
-      </div>
-      <div class="leaf">
-        <div class="page front"><div class="pg-photo"><img src="img/4787.jpg" loading="lazy" decoding="async" alt="The tobacco-free sign on a grassy hill."></div><p class="pg-cap">Tobacco-free sign</p><span class="pg-num">8</span></div>
-        <div class="page back"><div class="pg-photo"><img src="img/4791.jpg" loading="lazy" decoding="async" alt="The Waterbury Hall banner under a lamp."></div><p class="pg-cap">Waterbury Hall banner</p><span class="pg-num">9</span></div>
-      </div>
-      <div class="leaf">
-        <div class="page front"><div class="pg-photo"><img src="img/4801.jpg" loading="lazy" decoding="async" alt="The logo on an equipment trailer."></div><p class="pg-cap">Equipment trailer</p><span class="pg-num">10</span></div>
-        <div class="page back"><div class="pg-photo"><img src="img/4806.jpg" loading="lazy" decoding="async" alt="The Rice Creek gate in the woods."></div><p class="pg-cap">Rice Creek gate</p><span class="pg-num">11</span></div>
-      </div>
-      <div class="leaf">
-        <div class="page front"><div class="pg-photo"><img src="img/4795.jpg" loading="lazy" decoding="async" alt="The tower logo up close on a teal sign."></div><p class="pg-cap">The logo, up close</p><span class="pg-num">12</span></div>
-        <div class="page back"><div class="pg-photo"><img src="img/4784.jpg" loading="lazy" decoding="async" alt="The logo sign with the real tower behind it."></div><p class="pg-cap">The logo and the building</p><span class="pg-num">13</span></div>
-      </div>
-      <div class="leaf">
-        <div class="page front"><div class="pg-photo"><img src="img/4820.jpg" loading="lazy" decoding="async" alt="Sheldon Hall lit up at dusk."></div><p class="pg-cap">Sheldon Hall, dusk</p><span class="pg-num">14</span></div>
-        <div class="page back endpage"><p>Some things could be worse.<br>Some things got better.</p><span class="end-mark">All the ways I see Sheldon</span></div>
+    <!-- The scene holds the 3D perspective. The book lies turned on its side while closed,
+         rotates 90 degrees to face you when you open it, then its pages turn. -->
+    <div class="book-scene is-closed" id="book-scene">
+      <span class="book-shadow" aria-hidden="true"></span>
+      <div class="book-body" id="book-body">
+        <div class="book at-cover" id="book" role="group" aria-label="Photo book">
+          <!-- Each leaf has a front (right-hand page) and a back (left-hand page once turned). -->
+          <div class="leaf">
+            <div class="page front cover"><img src="sheldon.svg" width="612" height="792" alt="Book cover: the Sheldon Hall cupola illustration."></div>
+            <div class="page back"><div class="pg-photo"><img src="img/4699.jpg" loading="lazy" decoding="async" alt="The Sheldon Hall tower, backlit in the afternoon."></div><p class="pg-cap">The tower itself, afternoon</p><span class="pg-num">1</span></div>
+          </div>
+          <div class="leaf">
+            <div class="page front"><div class="pg-photo"><img src="img/4708.jpg" loading="lazy" decoding="async" alt="Green Oswego banners on a light pole."></div><p class="pg-cap">Light-pole banners</p><span class="pg-num">2</span></div>
+            <div class="page back"><div class="pg-photo"><img src="img/4721.jpg" loading="lazy" decoding="async" alt="The tower logo on a green van door."></div><p class="pg-cap">Fleet van, side door</p><span class="pg-num">3</span></div>
+          </div>
+          <div class="leaf">
+            <div class="page front"><div class="pg-photo"><img src="img/4749.jpg" loading="lazy" decoding="async" alt="The logo on a black facilities pickup."></div><p class="pg-cap">Facilities pickup</p><span class="pg-num">4</span></div>
+            <div class="page back"><div class="pg-photo"><img src="img/4757.jpg" loading="lazy" decoding="async" alt="A green Oswego van in the van lot."></div><p class="pg-cap">The van lot</p><span class="pg-num">5</span></div>
+          </div>
+          <div class="leaf">
+            <div class="page front"><div class="pg-photo"><img src="img/4771.jpg" loading="lazy" decoding="async" alt="The Furniture Shop sign on brick."></div><p class="pg-cap">Furniture Shop sign</p><span class="pg-num">6</span></div>
+            <div class="page back"><div class="pg-photo"><img src="img/4776.jpg" loading="lazy" decoding="async" alt="The logo on the College Publications door."></div><p class="pg-cap">College Publications door</p><span class="pg-num">7</span></div>
+          </div>
+          <div class="leaf">
+            <div class="page front"><div class="pg-photo"><img src="img/4787.jpg" loading="lazy" decoding="async" alt="The tobacco-free sign on a grassy hill."></div><p class="pg-cap">Tobacco-free sign</p><span class="pg-num">8</span></div>
+            <div class="page back"><div class="pg-photo"><img src="img/4791.jpg" loading="lazy" decoding="async" alt="The Waterbury Hall banner under a lamp."></div><p class="pg-cap">Waterbury Hall banner</p><span class="pg-num">9</span></div>
+          </div>
+          <div class="leaf">
+            <div class="page front"><div class="pg-photo"><img src="img/4801.jpg" loading="lazy" decoding="async" alt="The logo on an equipment trailer."></div><p class="pg-cap">Equipment trailer</p><span class="pg-num">10</span></div>
+            <div class="page back"><div class="pg-photo"><img src="img/4806.jpg" loading="lazy" decoding="async" alt="The Rice Creek gate in the woods."></div><p class="pg-cap">Rice Creek gate</p><span class="pg-num">11</span></div>
+          </div>
+          <div class="leaf">
+            <div class="page front"><div class="pg-photo"><img src="img/4795.jpg" loading="lazy" decoding="async" alt="The tower logo up close on a teal sign."></div><p class="pg-cap">The logo, up close</p><span class="pg-num">12</span></div>
+            <div class="page back"><div class="pg-photo"><img src="img/4784.jpg" loading="lazy" decoding="async" alt="The logo sign with the real tower behind it."></div><p class="pg-cap">The logo and the building</p><span class="pg-num">13</span></div>
+          </div>
+          <div class="leaf">
+            <div class="page front"><div class="pg-photo"><img src="img/4820.jpg" loading="lazy" decoding="async" alt="Sheldon Hall lit up at dusk."></div><p class="pg-cap">Sheldon Hall, dusk</p><span class="pg-num">14</span></div>
+            <div class="page back endpage"><p>Some things could be worse.<br>Some things got better.</p><span class="end-mark">All the ways I see Sheldon</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="book-controls wrap">
     <button type="button" id="book-prev">Back</button>
-    <p id="book-status" aria-live="polite">Cover</p>
-    <button type="button" id="book-next">Next</button>
+    <p id="book-status" aria-live="polite">Closed</p>
+    <button type="button" id="book-next">Open the book</button>
   </div>
 </section>
 
 <!-- ============ How it was made ============ -->
-<section class="process wrap" id="process" aria-labelledby="h-process">
-  <h2 id="h-process">How it was made</h2>
-  <ul class="tools">
+<section class="process wrap" id="process" aria-labelledby="h-process" data-label="How it was made">
+  <div data-reveal><h2 id="h-process"><span class="mask"><span class="rise">How it was made</span></span></h2></div>
+  <ul class="tools" data-reveal>
     <li class="done"><p class="st">Done</p><h3>LightCraft</h3><p>Culled 428 raw frames to 14, then developed and cropped each around the logo.</p></li>
-    <li class="done"><p class="st">Done</p><h3>VectorCraft</h3><p>All three illustrations: the cupola at the top of this page, the drafting table and the CAD elevation. Made with AI assistance.</p></li>
+    <li class="done"><p class="st">Done</p><h3>VectorCraft</h3><p>Both illustrations: the cupola at the top of this page and the CAD elevation. Made with AI assistance.</p></li>
     <li><p class="st">Next</p><h3>DesignCraft</h3><p>Print layout for a physical copy of the photo book.</p></li>
   </ul>
 
-  <div class="cull">
+  <div class="cull" data-reveal>
     <h3>The cull</h3>
     <ul class="sheets" aria-label="Contact sheets of 130 of the 428 raw frames">
       <li><a href="img/process/raw-1.jpg"><img src="img/process/raw-1.jpg" width="1200" height="699" loading="lazy" decoding="async" alt="Contact sheet 1 of 7: raw frames WZ3A4697 to 4716."></a></li>
@@ -211,10 +233,10 @@
     </figure>
   </div>
 
-  <dl class="numbers">
-    <div><dt>raw frames shot</dt><dd>428</dd></div>
-    <div><dt>photographs kept</dt><dd>14</dd></div>
-    <div><dt>building, everywhere</dt><dd>1</dd></div>
+  <dl class="numbers" data-reveal>
+    <div><dt>raw frames shot</dt><dd data-count="428">428</dd></div>
+    <div><dt>photographs kept</dt><dd data-count="14">14</dd></div>
+    <div><dt>building, everywhere</dt><dd data-count="1">1</dd></div>
   </dl>
 </section>
 
